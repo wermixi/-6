@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторная работа 6</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+        .dark-theme {
+            background-color: #333;
+            color: white;
+        }
+        .highlight {
+            background-color: yellow;
+            border: 2px solid orange;
+            padding: 10px;
+        }
+        .hidden {
+            display: none;
+        }
+        button {
+            margin: 5px;
+            padding: 8px 15px;
+        }
+        .block {
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="title">Мой заголовок</h1>
+    
+    <p id="text">Это обычный текст абзаца</p>
+    
+    <div id="myBlock" class="block">
+        Это блок для экспериментов
+    </div>
+    
+    <button onclick="changeTitle()">Изменить заголовок</button>
+    <button onclick="changeColor()">Изменить цвет абзаца</button>
+    <button onclick="hideText()">Скрыть блок</button>
+    <button onclick="showText()">Показать блок</button>
+    <button onclick="addClass()">Добавить класс</button>
+    <button onclick="toggleTheme()">Сменить тему</button>
+
+    <script>
+        // Получаем элементы
+        let title = document.getElementById('title');
+        let paragraph = document.getElementById('text');
+        let block = document.getElementById('myBlock');
+
+        // Функция для изменения заголовка
+        function changeTitle() {
+            title.textContent = 'Новый заголовок';
+        }
+
+        // Функция для изменения цвета
+        function changeColor() {
+            paragraph.style.color = 'red';
+        }
+
+        // Функция для скрытия
+        function hideText() {
+            block.style.display = 'none';
+        }
+
+        // Функция для показа
+        function showText() {
+            block.style.display = 'block';
+        }
+
+        // Функция для добавления класса
+        function addClass() {
+            block.className = block.className + ' highlight';
+        }
+
+        // Функция для смены темы
+        function toggleTheme() {
+            document.body.classList.toggle('dark-theme');
+        }
+    </script>
+</body>
+</html>
